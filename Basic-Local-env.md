@@ -1,6 +1,6 @@
-This GitHub repository is our project's central hub, alongside our main database running in an AWS EC2 instance. To facilitate collaboration, it's recommended that each team member set up a local environment for controlled development, testing, and experimentation.
+This GitHub repository is our project's central hub, alongside our main PostgreSQL database hosted on an AWS EC2 instance. To facilitate collaboration, each team member should set up a local environment for controlled development, testing, and experimentation.
 
-Each local environment will consist of two components:
+Each local setup consists of two components:
 
 - A clone of the Sondondo repository
 - A remote connection to the central database
@@ -15,7 +15,7 @@ Before cloning the repository, make sure you have:
 - Git installed on your local machine ([Download](https://git-scm.com/downloads))
 - An [SSH key](https://github.com/settings/keys) or a [Personal access token](https://github.com/settings/tokens) connected to your GitHub account
 
-> 💡 Use SSH if you’re familiar with public/private key authentication. PATs are easier for beginners but may require re-authentication over time.
+> 💡 Use SSH if you’re familiar with public/private key authentication. PATs are easier but may require re-authentication over time.
 
 ### Clone the Repo
 
@@ -39,11 +39,14 @@ cd sondondo
 
 ## Connect to the Remote Database
 
-Use [DBeaver](https://dbeaver.io/download/) (or your preferred database client) to browse and query the central PostgreSQL database.
+We recommend using [DBeaver](https://dbeaver.io/download/) (or another database client) to connect to the central PostgreSQL database.
 
-### Set Up the Connection
+### Connection Settings
 
 - Host: `18.133.242.232`
 - Port: `5432`
 - Database: `sondondo`
-- Username/Password: (credentials given to you)
+- Username/Password: *(credentials will be provided to you)*
+
+> 🔐 The database is firewalled. Remote access is restricted to UCSB campus or users connected via eduroam. If you're working off-campus, use the UCSB VPN.
+
