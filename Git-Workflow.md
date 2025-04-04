@@ -1,3 +1,5 @@
+We are going to follow the Gitflow Git Workflow. You can learn more about this workflow by following this [link](https://about.gitlab.com/topics/version-control/what-is-git-workflow/#git-flow-git-workflow). 
+
 ## Branching
 
 **Main Branches**:
