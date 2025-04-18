@@ -2,7 +2,7 @@
 
 Date value standard must be in the format `YYYY-MM-DD` [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html). All dates that do not follow this format will be processed to try to convert them to a valid date or will be converted to `NULL`.
 
-## Validate Dates Values
+## Validate Date Values
 
 Use the method `report_column_dates` from `DatesManager` class to validate the dates in the column.
 
