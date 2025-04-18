@@ -1,1 +1,1 @@
-Welcome to the sondondo wiki!
+Welcome to the Sondondo wiki!
