@@ -153,6 +153,62 @@ Or aproximations:
 - "1 mes y medio"
 - "3 meses y medio"
 
+To convert these descriptions to valid ISO 8601 dates, we can reference the `date` column (baptism date) and subtract the corresponding duration. Below are the patterns used to interpret these expressions:
+
+**For patterns like "1 mes y medio"**:
+
+```python
+re.match(r"(\d+)\s*mes(?:es)?\s*y\s*medio", text)
+```
+
+*Explanation:*
+
+- `(\d+)`: Matches one or more digits (number of months)
+- `mes(?:es)?`: Matches "mes" or "meses"
+- `y\s*medio`: Matches "y medio" (i.e., half a month)
+
+**For combinations of months and days (e.g., “2 meses y 22 días”, “1 año 3 meses y 2 días”)**:
+
+```python
+e.match(r"(?:(\d+)\s*a[nñ]os?)?\s*(\d+)?\s*mes(?:es)?(?:\s*y\s*(\d+)\s*d[ií]as?)?", text)
+```
+
+*Explanation:*
+
+- `(?:(\d+)\s*a[nñ]os?)?`: Matches "años" or "año" (optional) followed by one or more digits (representing the number of years)
+- `\s*(\d+)?\s*mes(?:es)?`: Matches "mes" or "meses" (optional) followed by one or more digits (representing the number of months)
+- `(?:\s*y\s*(\d+)\s*d[ií]as?)?`: Matches "y" followed by one or more digits (representing the number of days)
+
+**For single units like "1 año", "8 dias", "4 meses"**:
+
+```python
+if "dia" in text:
+        num = int(re.search(r"(\d+)", text).group(1))
+        return timedelta(days=num)
+    if "mes" in text:
+        num = int(re.search(r"(\d+)", text).group(1))
+        return timedelta(days=num * 30)
+    if "año" in text or "ano" in text:
+        num = int(re.search(r"(\d+)", text).group(1))
+        return timedelta(days=num * 365)
+```
+
+*Explanation:*
+
+- Match a numeric value depending on whether it's days, months, or years
+- Return a corresponding `timedelta` object
+
+**Example of usage**:
+
+```python
+baptism_date = pd.to_datetime("1800-05-03")
+age_text = "2 meses y 15 dias"
+
+delta = parse_birth_age_to_timedelta(age_text)
+if delta:
+    birth_date = baptism_date - delta
+    print(birth_date.date())  # → 1800-03-19
+```
 
 ### Textual indications of the birth date
 
