@@ -20,7 +20,7 @@ The `PreprocessingDates` class contains methods for cleaning and standardizing d
 
 ```python
 import pandas as pd
-from project_code.helpers.Preprocessing import PreprocessingDates
+from helpers.Preprocessing import PreprocessingDates
 
 baptism_dates = pd.Series([
     "1800/05/03",
